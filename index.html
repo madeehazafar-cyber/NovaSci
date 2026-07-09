@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaSci Recruiting</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body><div class="splash-screen" id="splash"><div class="splash-rings"><span></span><span></span><span></span></div><img class="splash-logo" src="assets/novasci-logo.png" alt="NovaSci"><p>Recruiting Now</p></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="NovaSci navigation">
+      <button class="brand" data-route="home" aria-label="Go to home">
+        <img src="assets/novasci-logo.png" alt="NovaSci" />
+      </button>
+      <nav>
+        <button class="nav-link active" data-route="home">Open Roles</button>
+        <button class="nav-link" data-route="apply">Apply</button>
+        <button class="nav-link" data-route="team">Why Join</button>
+        <button class="nav-link" data-route="faq">FAQ</button>
+      </nav>
+      <div class="sidebar-note">
+        <span>Applications</span>
+        <strong>Open Now</strong>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="hero-status"><span class="live-dot"></span> Recruiting Now</div><p class="eyebrow">For students, by students</p>
+          <h1>NovaSci is recruiting creators, writers, designers, and science minds.</h1>
+          <p class="subhead">Apply to help build articles, quizzes, reels, graphics, research, outreach, and certificates for a global student science platform.</p><div class="hero-metrics"><div><strong>9</strong><span>open roles</span></div><div><strong>0</strong><span>experience needed</span></div><div><strong>Now</strong><span>applications open</span></div></div>
+          <div class="hero-actions">
+            <button class="primary" data-route="apply">Apply Now</button>
+            <button class="ghost" id="copyInvite">Copy Invite Link</button>
+          </div>
+        </div>
+        <div class="orbital-stage" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="planet p1"></div>
+          <div class="planet p2"></div>
+          <div class="dna-card">DNA</div>
+          <div class="glass-tag">NovaSci Team</div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Role controls">
+        <div class="search-wrap">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="writer, quiz, reels, outreach..." />
+        </div>
+        <div class="filters" id="filters"></div>
+      </section>
+
+      <section class="roles-grid" id="rolesGrid" aria-live="polite"></section>
+
+      <section class="apply-panel hidden-section" id="apply">
+        <div class="section-heading">
+          <p class="eyebrow">Application</p>
+          <h2>Tell us what you want to build.</h2>
+          <p>Pick a role, share your strengths, and submit. Your application saves on this device so you can review it after.</p>
+        </div>
+        <form id="applyForm" class="apply-form">
+          <label>Full name<input required name="name" placeholder="Your name" /></label>
+          <label>Email or Instagram<input required name="contact" placeholder="email@example.com or @username" /></label>
+          <label>Role<select required name="role" id="roleSelect"></select></label>
+          <label>Why do you want to join?<textarea required name="why" rows="4" placeholder="Tell us what excites you about NovaSci..."></textarea></label>
+          <label>Skills or experience<textarea name="skills" rows="3" placeholder="Writing, design, editing, research, quizzes, coding..."></textarea></label>
+          <div class="form-actions">
+            <button class="primary" type="submit">Submit Application</button>
+            <button class="ghost" type="button" id="clearForm">Clear</button>
+          </div>
+        </form>
+        <div class="submission-card" id="submissionCard" hidden></div>
+      </section>
+
+      <section class="team-panel hidden-section" id="team">
+        <div class="section-heading">
+          <p class="eyebrow">Why Join</p>
+          <h2>Create science content that students actually want to see.</h2>
+        </div>
+        <div class="benefits">
+          <article><h3>Build a portfolio</h3><p>Publish articles, quizzes, reels, graphics, and outreach work under a real student-led platform.</p></article>
+          <article><h3>Earn certificates</h3><p>Team members can earn NovaSci certificates for consistent contribution and project completion.</p></article>
+          <article><h3>Lead something early</h3><p>Founding members can help shape the voice, design, content, and community from the beginning.</p></article>
+        </div>
+      </section>
+
+      <section class="faq-panel hidden-section" id="faq">
+        <div class="section-heading">
+          <p class="eyebrow">Questions</p>
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="roleDialog">
+    <div class="modal-head">
+      <div><p class="eyebrow" id="modalType"></p><h2 id="modalTitle"></h2></div>
+      <button class="icon-button" id="closeDialog" aria-label="Close">×</button>
+    </div>
+    <p id="modalDesc"></p>
+    <ul id="modalTasks"></ul>
+    <div class="modal-actions">
+      <button class="primary" id="modalApply">Apply for this role</button>
+      <button class="ghost" id="modalShare">Copy Role</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
